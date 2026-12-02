@@ -1,0 +1,217 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Визитка</title>
+<style>
+:root{color-scheme:dark;--bg:#11141b;--panel:#1a1f29;--text:#f4f5f7;--muted:#b7c0cf;--line:#353d4c;--lime:#d7f889;--blue:#bacaff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
+.brand,.sample,.tags{font-family:Consolas,monospace}
+.brand{color:var(--lime);font-weight:bold}
+p,.tags{color:var(--muted)}
+.hero{padding:clamp(60px,10vw,110px) 0 56px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,7.4vw,5.6rem);letter-spacing:-.065em;line-height:1.07;margin-bottom:22px;overflow-wrap:anywhere}
+.hero p{max-width:650px;font-size:clamp(1rem,2vw,1.25rem)}
+h2{font-size:2rem;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.visual{min-height:166px;padding:24px;display:grid;align-content:center;gap:10px;border-bottom:1px solid var(--line);background:linear-gradient(145deg,#37452e,#1b251e);color:var(--lime)}
+.visual.blue{background:linear-gradient(145deg,#374678,#212842);color:var(--blue)}
+.sample{border:1px solid currentColor;border-radius:8px;padding:8px 12px;overflow-wrap:anywhere}
+.content{display:flex;align-items:flex-start;flex-direction:column;padding:24px;flex:1}
+h3{font-size:clamp(1.4rem,3vw,2rem);line-height:1.15}
+.content p{margin:12px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 20px;list-style:none;font-size:.9rem}
+.tags li{border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.button{margin-top:auto;background:var(--lime);color:#17220f;border-radius:8px;text-decoration:none;padding:9px 14px;font-weight:bold}
+.button.blue{background:var(--blue);color:#172140}
+.button:hover{text-decoration:underline}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}}
+body{position:relative;isolation:isolate;min-height:100vh;padding-bottom:48px;overflow-x:clip}
+.ambient {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 82% 35%,#101f34,#080d17 72%);
+}
+.ambient canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.aurora { position:absolute; inset:0 0 auto; height:60%; isolation:isolate; }
+.aurora-layer--offset { visibility:hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-layer { animation:aurora-drift 7.5s linear infinite; }
+  .aurora-layer--offset { visibility:visible; animation-delay:-3.75s; mix-blend-mode:plus-lighter; }
+  @keyframes aurora-drift {
+    0% { transform:translate3d(3.5%,0,0) scale(1.08); opacity:0; }
+    50% { opacity:1; }
+    100% { transform:translate3d(-3.5%,0,0) scale(1.08); opacity:0; }
+  }
+}
+.ambient::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,#080d17dc 2%,#080d1775 43%,transparent 78%),
+             linear-gradient(0deg,#080d17 2%,transparent 55%);
+}
+
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.resume-link{display:inline-block;padding:7px 14px;border:1px solid #899bdb;border-radius:9px;background:#232d50;color:#edf1ff;font-size:.875rem;font-weight:700;text-decoration:none}
+.resume-link:hover{background:#344473}
+@media(max-width:400px){header{flex-wrap:wrap}.header-actions{justify-content:flex-start}}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font-size:clamp(1rem,3vw,1.25rem)}
+.language{display:inline-flex;gap:3px;padding:3px;background:#141923;border:1px solid #485165;border-radius:10px}
+.language button{font:inherit;font-size:.875rem;font-weight:700;min-width:40px;padding:5px 8px;border:0;border-radius:6px;color:var(--muted);background:transparent;cursor:pointer}
+.language button[aria-pressed=true]{background:var(--lime);color:#17220f}
+.language button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+</style>
+</head>
+<body><div class="ambient" aria-hidden="true"><canvas class="stars-layer"></canvas><div class="aurora"><canvas class="aurora-layer"></canvas></div></div>
+<div class="wrap">
+<header><span class="brand" data-ru="Антон Николаев" data-en="Anton Nikolaev">Антон Николаев</span><div class="header-actions"><a class="resume-link" href="https://bishkek.headhunter.kg/resume/ee366fd4ff09ee96c30039ed1f74506f6c4f31?hhtmFrom=main" data-ru="Резюме" data-en="Résumé">Резюме</a><div class="language" role="group" aria-label="Язык сайта" data-label-ru="Язык сайта" data-label-en="Site language"><button type="button" data-language="ru" lang="ru" aria-pressed="true" aria-label="Русский">RU</button><button type="button" data-language="en" lang="en" aria-pressed="false" aria-label="English">EN</button></div></div></header>
+<main>
+<section class="hero" aria-labelledby="intro"><h1 id="intro" data-ru="Инженер-программист" data-en="Software Engineer">Инженер-программист</h1><p data-ru="Более 5 лет разрабатываю серверные приложения на C# и .NET, в том числе для банков. Создаю API, интегрирую внешние сервисы и работаю с SQL Server, PostgreSQL и React." data-en="I have over 5 years of experience building backends with C# and .NET, including for banks. I build APIs, integrate third-party services, and work with SQL Server, PostgreSQL, and React.">Более 5 лет разрабатываю серверные приложения на C# и .NET, в том числе для банков. Создаю API, интегрирую внешние сервисы и работаю с SQL Server, PostgreSQL и React.</p></section>
+<section id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title" data-ru="Проекты" data-en="Projects">Проекты</h2>
+<div class="grid">
+<article>
+<div class="visual" role="group" aria-label="Условный пример обезличивания" data-label-ru="Условный пример обезличивания" data-label-en="Illustrative anonymization example"><div class="sample" data-ru="До обработки · Имя: Анна Примерова" data-en="Before · Name: Anna Example">До обработки · Имя: Анна Примерова</div><div class="sample" data-ru="После обработки · Имя: [ИМЯ]" data-en="After · Name: [NAME]">После обработки · Имя: [ИМЯ]</div></div>
+<div class="content"><h3>Personal Data Cleaner</h3><p data-ru="PDC ищет в документах ФИО, телефоны, e-mail, номера карт, СНИЛС, ИНН и IBAN и заменяет найденные значения вымышленными данными, шаблонами или масками. Обработка выполняется на серверах вашей организации. Оформление документа сохраняется, а сами документы не покидают сеть организации." data-en="PDC finds full names, phone numbers, email addresses, payment card numbers, Russian social insurance and taxpayer IDs (SNILS and INN), and IBANs in documents. It replaces them with fictitious data, templates, or masks. Processing runs on your organization's servers, preserves document formatting, and keeps documents within your network.">PDC ищет в документах ФИО, телефоны, e-mail, номера карт, СНИЛС, ИНН и IBAN и заменяет найденные значения вымышленными данными, шаблонами или масками. Обработка выполняется на серверах вашей организации. Оформление документа сохраняется, а сами документы не покидают сеть организации.</p><ul class="tags" aria-label="Технологии" data-label-ru="Технологии" data-label-en="Technologies"><li>ASP.NET Core</li><li>Docker Compose</li><li>PostgreSQL</li><li>Open XML SDK</li><li>Tesseract OCR</li><li>Ollama</li></ul><a class="button" href="https://a0nikolaev.github.io/pdc/ru/" data-ru="Сайт Personal Data Cleaner" data-en="Personal Data Cleaner website">Сайт Personal Data Cleaner</a></div>
+</article>
+<article>
+<div class="visual blue" role="group" aria-label="Возможности YouPoisk" data-label-ru="Возможности YouPoisk" data-label-en="YouPoisk features"><div class="sample" data-ru="Находите видео по рекомендациям друзей" data-en="Discover videos recommended by friends">Находите видео по рекомендациям друзей</div><div class="sample" data-ru="Оценивайте видео прямо на YouTube" data-en="Rate videos directly on YouTube">Оценивайте видео прямо на YouTube</div></div>
+<div class="content"><h3>YouPoisk</h3><p data-ru="YouPoisk помогает находить интересные видео на YouTube по оценкам и рецензиям пользователей, рекомендациям друзей и авторов, на которых вы подписаны. Видео можно сохранять в «Посмотрю позже» и отправлять друзьям в личных сообщениях. Расширение браузера позволяет ставить оценки и писать рецензии прямо на YouTube, а данные синхронизируются с аккаунтом на сайте." data-en="YouPoisk helps you discover YouTube videos through user ratings and reviews, plus recommendations from friends and creators you follow. You can save videos to Watch Later and send them to friends in direct messages. The browser extension lets you rate and review videos directly on YouTube and syncs your activity with your account on the site.">YouPoisk помогает находить интересные видео на YouTube по оценкам и рецензиям пользователей, рекомендациям друзей и авторов, на которых вы подписаны. Видео можно сохранять в «Посмотрю позже» и отправлять друзьям в личных сообщениях. Расширение браузера позволяет ставить оценки и писать рецензии прямо на YouTube, а данные синхронизируются с аккаунтом на сайте.</p><ul class="tags" aria-label="Технологии" data-label-ru="Технологии" data-label-en="Technologies"><li>React</li><li>TypeScript</li><li>Go</li><li>PostgreSQL</li></ul><a class="button blue" href="https://youpoisk.github.io/web/" data-ru="Сайт YouPoisk" data-en="YouPoisk website">Сайт YouPoisk</a></div>
+</article>
+</div>
+</section>
+</main>
+
+</div>
+<script>
+const buttons = document.querySelectorAll('[data-language]');
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  document.title = language === 'en' ? 'Portfolio' : 'Визитка';
+  document.querySelectorAll('[data-en]').forEach(element => {
+    element.textContent = language === 'en' ? element.dataset.en : element.dataset.ru;
+  });
+  document.querySelectorAll('[data-label-en]').forEach(element => {
+    element.setAttribute('aria-label', language === 'en' ? element.dataset.labelEn : element.dataset.labelRu);
+  });
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+}
+buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+const background = document.querySelector('.ambient');
+const sky = background.querySelector('.aurora-layer');
+const starLayer = background.querySelector('.stars-layer');
+const starContext = starLayer.getContext('2d');
+const skyContext = sky.getContext('2d');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if (skyContext && starContext) {
+  let seed = 457;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  const stars = Array.from({length: 175}, () => ({
+    x: random(), y: random() * .78, radius: .4 + random() ** 3 * 1.25, opacity: .16 + random() * .62
+  }));
+  const curtains = [
+    {height: .24, span: .25, phase: 1.7, tip: '175,105,255', body: '118,102,255', edge: '167,188,255', strength: .41},
+    {height: .39, span: .32, phase: .8, tip: '137,91,255', body: '49,218,178', edge: '151,252,191', strength: .58},
+    {height: .48, span: .22, phase: 2.5, tip: '101,139,255', body: '29,195,144', edge: '103,247,163', strength: .46}
+  ];
+  let width, height, resizeTimer, offsetLayer;
+  function paint() {
+
+    for (const star of stars) {
+      starContext.fillStyle = 'rgba(219,238,255,' + star.opacity + ')';
+      starContext.beginPath();
+      starContext.arc(star.x * width, star.y * height, star.radius, 0, Math.PI * 2);
+      starContext.fill();
+    }
+    skyContext.globalCompositeOperation = 'screen';
+    const steps = Math.max(1, Math.ceil(sky.width / 3));
+    for (const curtain of curtains) {
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = (.20 + t * .94) * width;
+        if (x > width + 2) break;
+        const phase = curtain.phase + .64;
+        const fold = Math.sin(t * 11 + phase + Math.sin(t * 5) * .8);
+        const lower = height * (curtain.height - t * .19 + fold * .063 + Math.sin(t * 22 + phase) * .017);
+        const length = height * curtain.span * (.65 + .33 * Math.sin(t * 9 + phase) ** 2);
+        const lean = width * (.034 + fold * .012);
+        const fade = Math.sin(Math.PI * t) ** .65;
+        const shimmer = .58 + .30 * Math.sin(i * 1.7 + phase) ** 2 + .12 * Math.sin(t * 63) ** 2;
+        const alpha = curtain.strength * fade * shimmer;
+        const beam = skyContext.createLinearGradient(x + lean, lower - length, x, lower + 7);
+        beam.addColorStop(0, 'rgba(' + curtain.tip + ',0)');
+        beam.addColorStop(.34, 'rgba(' + curtain.tip + ',' + alpha * .16 + ')');
+        beam.addColorStop(.76, 'rgba(' + curtain.body + ',' + alpha * .57 + ')');
+        beam.addColorStop(.96, 'rgba(' + curtain.edge + ',' + alpha + ')');
+        beam.addColorStop(1, 'rgba(' + curtain.edge + ',0)');
+        skyContext.strokeStyle = beam;
+        skyContext.lineWidth = Math.max(4, 4 * width / Math.max(1, sky.width));
+        skyContext.beginPath();
+        skyContext.moveTo(x + lean, lower - length);
+        skyContext.lineTo(x, lower + 7);
+        skyContext.stroke();
+      }
+    }
+    skyContext.globalCompositeOperation = 'source-over';
+  }
+
+  function resizeSky() {
+    width = background.clientWidth;
+    height = background.clientHeight;
+    const scale = Math.min(1, 1600 / Math.max(1, width), Math.sqrt(640000 / Math.max(1, width * sky.clientHeight)));
+    sky.width = Math.max(1, Math.round(width * scale));
+    sky.height = Math.max(1, Math.round(sky.clientHeight * scale));
+    skyContext.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const starScale = Math.min(devicePixelRatio || 1, 1.5, 1920 / Math.max(1, width), Math.sqrt(1000000 / Math.max(1, width * height)));
+    starLayer.width = Math.max(1, Math.round(width * starScale));
+    starLayer.height = Math.max(1, Math.round(height * starScale));
+    starContext.setTransform(starScale, 0, 0, starScale, 0, 0);
+    paint();
+    syncOffset();
+  }
+  function syncOffset() {
+    if (!motion.matches) {
+      offsetLayer?.remove();
+      offsetLayer = undefined;
+      return;
+    }
+    if (!offsetLayer) {
+      offsetLayer = document.createElement('canvas');
+      offsetLayer.className = 'aurora-layer aurora-layer--offset';
+      sky.after(offsetLayer);
+    }
+    offsetLayer.width = sky.width;
+    offsetLayer.height = sky.height;
+    offsetLayer.getContext('2d')?.drawImage(sky, 0, 0);
+  }
+  motion.addEventListener('change', syncOffset);
+  resizeSky();
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeSky, 120);
+  });
+}
+
+</script>
+</body>
+</html>
+
